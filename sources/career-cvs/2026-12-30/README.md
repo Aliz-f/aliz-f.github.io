@@ -4,7 +4,7 @@ This versioned snapshot preserves the two public-facing CVs and their editable W
 
 - Software Engineering CV: two pages.
 - Academic CV: three pages, updated to the University of Oulu transcript dated 30 December 2026.
-- Freelance client projects are listed once under Professional Experience, not repeated in a separate project section.
+- Freelance Experience is a standalone section containing the Freelance Software Engineer (2020–Present) role and all five client projects. Professional Experience only contains employer roles; each freelance project appears once.
 - The independent public enrichment implementation is linked from the relevant experience in the engineering CV.
 
 ## Publication mapping (when approved)
@@ -17,8 +17,8 @@ Update the website's existing CV download links and version query strings when r
 ## SHA-256 checksums
 
 ```
-d4f45940f26039558ecc79b0dd8748108dc526e2254de5c214a8ad72cadd2d55  AlirezaFadaei-Software-Engineering-CV.pdf
-a4dbb155010992e25ff25a0542b913f74e83c784e71fa61bc7f802aba53c5353  AlirezaFadaei-Software-Engineering-CV.docx
-f355aab28a4275d23894262deddf15692562d165072f1768eab966efc1634f86  AlirezaFadaei-Academic-CV-2026-12-30.pdf
-40403cd553d88bca93fb09110630c6b78c6be1a75aff23f81014196aecf6f6a6  AlirezaFadaei-Academic-CV-2026-12-30.docx
+d00c0689cd9d2945f1986c2947e6f047f590dbcf5814fb6509f72e9b0aac9805  AlirezaFadaei-Software-Engineering-CV.pdf
+4a56690599cc307b961fac80c450275e397359e10e5a131affc1953b0ef88ee9  AlirezaFadaei-Software-Engineering-CV.docx
+16c8a2d742608c393e546c34709e755c602afbe6f52b1838e93c5cca8cf64f87  AlirezaFadaei-Academic-CV-2026-12-30.pdf
+b544cc9255476e6dca348b814ce36f20076be7cc0e0fd1338c25fdc32b17a51c  AlirezaFadaei-Academic-CV-2026-12-30.docx
 ```
