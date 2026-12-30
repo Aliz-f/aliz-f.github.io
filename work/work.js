@@ -1,82 +1,454 @@
 const cases = {
-  aminyx:{kind:'Professional experience',dates:'2026 · past role',title:'Aminyx — Full-Stack Software Engineer',lede:'Aminyx is an AI-enabled B2B international-trade SaaS for company sourcing, trust signals and trade workflows. My work connected user-facing product flows with validated service data; it is not current employment.',context:'The product needed sourcing and assessment steps that could be used inside a normal business workflow, rather than an unbounded autonomous agent. Ambiguous public-company records also needed a repeatable enrichment process.',architecture:'React workflows  →  FastAPI REST services  →  validation & business rules\n                                      ↕\nDockerised enrichment pipeline  →  structured, validated results',contribution:['Built React interfaces and workflows backed by Python/FastAPI REST services, including input validation and business rules.','Integrated agentic sourcing and trust-scoring flows with LLM-supported steps; the CV does not support characterising these as fully autonomous production agents.','Designed a Dockerised company/contact enrichment pipeline: public-web crawling, Pydantic schema validation, optional LLM resolution for ambiguous records, and checkpoints for resumable processing.','Defined modular service boundaries and API/data contracts between enrichment components and the application layer.'],stack:'React, Python, FastAPI, REST APIs, Pydantic, Docker, web crawling, optional LLM resolution',evidence:[['Public companion repository','https://github.com/Aliz-f/company-domain-contact-enrichment'],['Aminyx','https://www.aminyx.ai/']],limits:'The linked repository is a public companion example, not confidential employer code. No revenue, latency or automation-rate claims are made.'},
-  enrichment:{kind:'AI & engineering · public companion project',dates:'2026',title:'Company / Contact Enrichment Pipeline',lede:'A public example related to the Aminyx work, showing a bounded, resumable approach to company and contact enrichment. It is not a duplicate employer case study or a disclosure of confidential product code.',context:'Source records from public web research can be incomplete or ambiguous. The pipeline turns those records into structured results while retaining validation and restartability.',architecture:'Public web crawling → Pydantic schema validation → optional LLM resolution\n                                                     ↓\n                                      checkpoints / resumable processing\n                                                     ↓\n                                               Dockerised pipeline',contribution:['Built staged public-web crawling and domain/contact research processing.','Applied Pydantic validation to structured records.','Used optional LLM-based resolution only where source records were ambiguous.','Added checkpoints so interrupted processing can resume.','Packaged the pipeline with Docker.'],stack:'Python, Docker, web crawling, Pydantic, optional LLM resolution, resumable processing',evidence:[['Public repository','https://github.com/Aliz-f/company-domain-contact-enrichment']],limits:'A public companion example related to Aminyx work. It does not expose employer source code, internal data or customer records.'},
-  teaching:{kind:'Teaching & mentoring',dates:'2020–2026',title:'Teaching and knowledge sharing',lede:'Teaching experience spans practical programming instruction, workshops, competition mentoring and university teaching-assistant work; the roles are presented distinctly rather than as one invented appointment.',context:'The documented teaching work focused on helping learners translate programming concepts into hands-on projects and explaining engineering choices.',contribution:['Programming Instructor, Iran TVTO (2024–2026): practical programming and software-development instruction through guided projects.','Backend Instructor, Dana Cup (2024–2025): led development workshops and served as a project referee in 2025.','Python Workshop Instructor, Isfahan University of Technology (2021): introductory applied Python for non-CS students.','Teaching Assistant, University of Isfahan (2020–2021): Compiler Design, Fundamentals of Programming and Computer Workshop.'],stack:'Programming instruction, guided projects, workshops, mentoring, teaching assistance',evidence:[['Iran TVTO','https://international.irantvto.ir/']],limits:'The CV does not give student counts, teaching hours or further appointment detail; none is inferred.'},
-  fardaad:{kind:'Professional experience',dates:'2022–2024',title:'Fardaad (ISTT) — Full-Stack Software Developer / Technical Team Lead',lede:'Fardaad’s enterprise product helped public-sector networks control vulnerability and patch-management work: approved software moved through a managed hierarchy while organisations could coordinate their own endpoints.',context:'A security laboratory checked incoming software, packages and updates, digitally signed approved releases, and held them in controlled repositories. Each customer organisation ran an internal/on-premises server that securely retrieved approved releases. That server coordinated Java agents on Windows and Linux endpoints; agents inspected installed software and security state, returned findings, received applicable assignments, applied appropriate packages and reported results. Microsoft security updates applied to Windows only.',architecture:'Security laboratory → signed approved releases → controlled repositories\n                                           ↓ secure retrieval\nOrganisation internal server ↔ Java endpoint agents (Windows / Linux)\n                                           ↑ findings & results\nAgents → organisation server → higher-level repositories / management reporting',contribution:['Co-designed application architecture and encrypted communications across laboratories, repositories, organisation servers and endpoint agents.','Developed Python services and queue-based orchestration for package coordination, repository synchronisation, vulnerability-to-patch matching and hierarchical reporting.','Developed cross-platform Java endpoint agents to inspect state, receive deployment assignments, apply applicable packages and report results.','Collected and enriched CVE data with web crawlers; implemented matching policies between discovered vulnerabilities and approved patches.','Built JavaScript/HTML/CSS dashboards for findings, update decisions and deployment status.','Designed service/integration-test processes, GitLab CI/CD pipelines for main/organisation servers, the security laboratory and repositories; supported Git workflows and Agile technical coordination.'],stack:'Java endpoint agents (Windows/Linux), Python services, JavaScript/HTML/CSS, queues, CVE enrichment, encrypted communication, GitLab CI/CD, integration testing',evidence:[['Fardaad','https://fardaadco.ir/']],limits:'This is intentionally a non-sensitive architecture view. It excludes customer identities, protected addresses, keys, exploit paths and proprietary operating detail.'},
-  metamenu:{kind:'Professional experience',dates:'2021–2022',title:'MetaMenu — Backend Developer & Systems Administrator',lede:'MetaMenu was a restaurant-management startup bringing 3D/AR menus together with ordering, delivery and accounting workflows.',context:'Restaurants need menu content and operational processes to remain connected while a young product is being hosted, released and refined with potential customers.',contribution:['Developed backend features supporting menu content and connected restaurant operations.','Supported order and delivery workflows as part of the wider restaurant product.','Managed cloud-hosted application infrastructure and deployment support during customer acquisition.','Worked with the team on keeping the product available and releasable as the operational flows evolved.'],stack:'Backend services, hosting, server administration, deployment support',evidence:[['MetaMenu','https://metamenu.ir/']],limits:'The available CV evidence does not establish a specific backend framework, payment gateway or customer count; none is claimed.'},
-  brassica:{kind:'Professional contribution / research software',dates:'2021–2022',title:'BrassicaLNC — Full-Stack Research Software Developer',lede:'BrassicaLNC is a scientific database that makes curated plant-genomics records searchable and downloadable for researchers.',context:'The platform brought 1,852 curated lncRNAs from 2,361 RNA-Seq libraries into an accessible research resource, so users could explore records rather than work from disconnected source material.',architecture:'Research records & data model  ↔  Django REST APIs  ↔  React search / exploration\n                                                        ↓\n                                             researcher retrieval & downloads',contribution:['Built React search and data-exploration interfaces.','Developed Django REST APIs, query/data models and retrieval/download paths.','Connected frontend, API and database layers.','Supported deployment, server administration and day-to-day platform operation.'],stack:'React, Django REST, data models, research-data retrieval, deployment, server operations',evidence:[['Live platform','https://brassica.arfadaei.ir/']],limits:'Presented once as a research-software project with a professional contribution. No unverified source repository or separate biomedical-extraction claim is implied.'},
-  piranest:{kind:'Professional experience',dates:'2021–2022',title:'Piranest Team — Backend Developer',lede:'Piranest was a travel and tour-guide marketplace linking travellers with local guides.',context:'The central product problem was moving from a traveller’s discovery and choice to a usable booking/reservation flow for the local-guide marketplace.',contribution:['Implemented backend APIs for marketplace functions.','Developed reservation and booking workflows.','Implemented business logic supporting traveller-to-local-guide interactions.'],stack:'Backend APIs, reservation flows, business logic',evidence:[],limits:'The CV does not substantiate a specific framework, payment integration or deployment design, so those details are not claimed.'},
-  fapsco:{kind:'Professional experience',dates:'2020',title:'Fapsco Project — Python Web Developer',lede:'A client-facing web-development project covering website functionality and internal business tools.',context:'The work paired public-facing service needs with practical internal workflows, keeping the scope proportionate to the available project record.',contribution:['Developed and maintained Flask-based website functionality.','Built internal tools supporting customer-facing business workflows.'],stack:'Python, Flask, web application development',evidence:[],limits:'No customer names, business metrics or unverified architecture claims are published.'},
-  cnc:{kind:'Commercial product',dates:'2025 · deployed and actively used',title:'CNC Process Management System',lede:'An independently built commercial system in active use by a manufacturing customer, designed to make production stages, material flow and workstation status visible within one operational workflow.',context:'Manufacturing operations need a shared picture of process stages, inventory/material movement and workstation status without exposing customer information in a public portfolio.',architecture:'Operational interfaces ↔ business rules ↔ backend & data model\n       ↓                         ↓\nproduction stages · inventory/material flow · workstation monitoring\n       ↓\ndeployment for authorised manufacturing use',contribution:['Owned requirements, application architecture, frontend and backend implementation, data modelling and deployment end to end.','Designed workflows for production/process stages, inventory and material flow.','Built workstation-status monitoring and interfaces around the operational model.','Implemented business rules that connect the system’s operational views and data.'],stack:'Full-stack implementation, application architecture, data modelling, deployment, operational interfaces',evidence:[['Authorised product entry point','https://erp.arfadaei.ir/']],limits:'The public endpoint redirected to login during the 2026-10-29 audit. It is linked as an authorised entry point; no customer data, screenshots or access credentials are exposed.'},
-  clinic:{kind:'Commercial product',dates:'2026 · deployed and actively used',title:'Psychological Clinic CRM',lede:'An independently built commercial system in active use by a clinic, connecting appointments, clinician schedules, patient records, sessions, billing and everyday clinic workflows.',context:'Clinic administration must support coordinated day-to-day work while protecting sensitive health information. The public portfolio therefore describes system scope without exposing patient records or administration access.',architecture:'Operational interfaces ↔ backend business rules ↔ database model\n       ↓\nappointments · clinician schedules · records · sessions · billing\n       ↓\ndeployment for authorised clinic use',contribution:['Owned architecture, full-stack interfaces, backend business logic, database model and deployment.','Connected appointment scheduling with clinician availability and day-to-day session workflows.','Modelled clinic records and billing as part of the operational CRM.','Delivered the system for active customer use.'],stack:'Full-stack implementation, application architecture, database modelling, deployment, business workflows',evidence:[['Authorised product entry point','https://psy.arfadaei.ir/']],limits:'The public endpoint redirected to login during the 2026-10-29 audit. No real patient data, screenshots, tokens, credentials or protected-admin links are included.'},
-  federated:{kind:'ML & cybersecurity research',dates:'2023–2025 · M.Sc. thesis-linked',title:'Federated Intrusion Detection',lede:'Thesis-linked research implementing a lightweight 1D-CNN with Flower-based, server-coordinated federated learning for intrusion detection in dew/IIoT settings.',context:'Federated learning lets clients train locally and send model updates for server aggregation instead of moving raw training data to a central location. It is server-coordinated federated learning, not peer-to-peer decentralised learning.',architecture:'Edge-IIoTset client partitions → local 1D-CNN training → server aggregation\n                               ↑                         ↓\n                         IID / non-IID evaluation ← updated global model',contribution:['Implemented Flower-based federated training with local clients and server-side aggregation.','Evaluated IID and non-IID client-data partitions.','Used Edge-IIoTset and mutual-information feature selection in the research reported by the publication.','Cross-links to the centralised baselines and published article, which report results in experimental context.'],stack:'Python, TensorFlow, Flower, 1D-CNN, Edge-IIoTset, feature selection',evidence:[['Research code','https://github.com/Aliz-f/edge-web-attack-detection-federated'],['Published paper DOI','https://doi.org/10.1007/s11227-026-08314-x']],limits:'The reported results are experimental results under the paper’s evaluation conditions, not deployed detection accuracy.'},
-  centralized:{kind:'ML & cybersecurity research',dates:'Comparative baselines',title:'Centralized Intrusion Detection',lede:'Complementary experiments that compare 1D-CNN and LightGBM baselines on Edge-IIoTset; this is part of the broader intrusion-detection study, not an independent publication.',context:'The centralised work provides a comparative reference for binary, 6-class and 15-class experiments alongside the federated approach.',contribution:['Implemented and compared 1D-CNN and LightGBM baselines.','Ran binary, 6-class and 15-class classification tasks.','Evaluated accuracy, F1 and inference time where supported by the research code and study.','Links directly to the federated study and published paper.'],stack:'Python, TensorFlow, LightGBM, scikit-learn, Edge-IIoTset',evidence:[['Research code','https://github.com/Aliz-f/edge-web-attack-detection-centralized'],['Related federated study','./#federated'],['Published paper DOI','https://doi.org/10.1007/s11227-026-08314-x']],limits:'No standalone project year or separate publication is claimed. The paper reports 97.01% centralised 15-class accuracy and 96.67% federated 15-class accuracy under its evaluation conditions.'},
-  tv:{kind:'Optimisation research collaboration',dates:'2024 · Sharif University of Technology, Tehran',title:'TV Advertisement Scheduling Optimisation',lede:'One master’s-thesis research collaboration comprising three repositories: synthetic data generation, MILP optimisation and metaheuristic search for television-ad slot scheduling.',context:'The research problem schedules advertising slots under competing constraints including budgets, availability, audience reach, break capacity and advertiser conflicts. It is operations research, not machine learning. This collaboration does not represent a Sharif degree, staff appointment or a claim of thesis authorship.',architecture:'Synthetic scenario generator → compatible input data → MILP / CPLEX comparison\n                                      ↘\n                              NSGA-II / GA / SA / tabu search\n                                      ↓\n                         feasibility checks, repair & tuning',contribution:['Developed synthetic scheduling scenarios and compatible exported inputs.','Contributed Python MILP modelling with IBM CPLEX/DOcplex for constrained objectives and solution comparison.','Implemented metaheuristic approaches: NSGA-II, genetic algorithms, simulated annealing and tabu search.','Worked with feasibility checks, repair mechanisms and tuning across the workflow.'],stack:'Python, IBM CPLEX, DOcplex, MILP, NSGA-II, genetic algorithms, simulated annealing, tabu search',evidence:[['Data generator','https://github.com/Aliz-f/tv-ad-scheduling-data-generator'],['MILP / CPLEX','https://github.com/Aliz-f/tv-ad-scheduling-milp-model'],['Metaheuristics','https://github.com/Aliz-f/tv-ad-scheduling-metaheuristics']],limits:'The work is presented as a collaboration and no publication, state-of-the-art result or speed-up is claimed.'},
-  adsb:{kind:'B.Sc. thesis',dates:'2022',title:'ADS-B Aircraft Observation Station',lede:'An undergraduate thesis project to receive, process and visualise live aircraft ADS-B observations.',context:'The system addressed the path from received ADS-B transmissions to a viewable observation stream.',contribution:['Designed and implemented receiving, processing and visualisation for real-time aircraft ADS-B transmissions.','Completed as the B.Sc. thesis project.','Received the documented Best B.Sc. Thesis Award from the University of Isfahan.'],stack:'Real-time data, ADS-B observation, processing and visualisation',evidence:[],limits:'No public repository or additional technical implementation detail is claimed.'}
+  "aminyx": {
+    "kind": "Professional experience",
+    "dates": "2026 · remote",
+    "title": "Aminyx — Software Engineer (Backend & Agentic AI)",
+    "lede": "Contributed to an AI-powered B2B trade platform for company sourcing, trust scoring and automated workflows.",
+    "context": "The backend connected business workflows with structured company data and agentic AI components. My responsibilities were primarily backend development and agentic AI, not frontend implementation.",
+    "contribution": [
+      "Co-designed the FastAPI backend with another developer and implemented backend components.",
+      "Independently designed and implemented the company/contact enrichment system end to end using Python, Pydantic, web crawling and LLM integration.",
+      "Contributed to team-based design and development of agentic AI, automated sourcing and trust-scoring features."
+    ],
+    "stack": "Python, FastAPI, Pydantic, LLM integration, web crawling, Docker",
+    "evidence": [
+      [
+        "Independent public implementation",
+        "https://github.com/Aliz-f/company-domain-contact-enrichment"
+      ],
+      [
+        "Aminyx",
+        "https://www.aminyx.ai/"
+      ]
+    ],
+    "limits": "The linked enrichment repository is a separate public implementation inspired by the work, not proprietary company code."
+  },
+  "enrichment": {
+    "kind": "Independent public implementation",
+    "dates": "2026",
+    "title": "Company / Contact Enrichment Pipeline",
+    "lede": "A public implementation related to past Aminyx work, demonstrating a bounded and resumable approach to company and contact enrichment.",
+    "context": "Incomplete or ambiguous company records require staged resolution and validation without unnecessary AI calls.",
+    "contribution": [
+      "Built staged domain and contact research using DNS, HTTP and web crawling.",
+      "Used Pydantic to validate structured records and limited optional LLM-based resolution to ambiguous candidates.",
+      "Implemented checkpoints, retry behavior, resumability and metrics reporting.",
+      "Packaged the pipeline for repeatable execution with Docker."
+    ],
+    "stack": "Python, Pydantic, DNS, HTTP, web crawling, Gemini API, Docker",
+    "evidence": [
+      [
+        "Public repository",
+        "https://github.com/Aliz-f/company-domain-contact-enrichment"
+      ]
+    ],
+    "limits": "This is an independent public implementation, not confidential employer code. Configuration limits are not measured production outcomes."
+  },
+  "teaching": {
+    "kind": "Professional experience",
+    "dates": "2024–2025",
+    "title": "Kabir — Programming Instructor & Head of Computer Department",
+    "lede": "Taught Python at Kabir Technical and Vocational School as an official Iran TVTO vocational instructor.",
+    "context": "A vocational training role combining practical programming instruction and responsibility for computer department coordination.",
+    "contribution": [
+      "Taught Python programming.",
+      "Coordinated computer department instructors and educational planning.",
+      "Held formal responsibility for computer department management."
+    ],
+    "stack": "Python, programming instruction, instructor coordination, educational planning",
+    "evidence": [
+      [
+        "Iran TVTO",
+        "https://international.irantvto.ir/"
+      ]
+    ],
+    "limits": ""
+  },
+  "fardaad": {
+    "kind": "Professional experience",
+    "dates": "2022–2024",
+    "title": "Fardaad (ISTT) — Full-Stack Software Engineer",
+    "lede": "Contributed to a distributed vulnerability and patch-management platform for organizations and their endpoints.",
+    "context": "The platform coordinated approved software and patch retrieval, endpoint security information and operational reporting across repositories, internal organization servers and endpoint agents.",
+    "contribution": [
+      "Co-designed the distributed architecture with the team and developed Python services, queue workflows, CVE enrichment and vulnerability-to-patch matching policies.",
+      "Contributed to Windows/Linux Java endpoint agents, administration dashboards and secure communication across components.",
+      "Independently designed and implemented integration testing and GitLab CI/CD.",
+      "Built a Windows error-code crawler and data store to support patch-installation failure diagnosis.",
+      "Mentored and onboarded new developers, conducted technical interviews and worked in an Agile/Scrum team."
+    ],
+    "stack": "Python, Java, JavaScript, HTML, CSS, CVE enrichment, queue workflows, GitLab CI/CD, integration testing",
+    "evidence": [
+      [
+        "Fardaad",
+        "https://fardaadco.ir/"
+      ]
+    ],
+    "limits": "This is a non-sensitive architecture overview. Windows agents handled Microsoft security updates; Linux agents did not."
+  },
+  "metamenu": {
+    "kind": "Professional experience",
+    "dates": "2021–2022",
+    "title": "MetaMenu — Backend Developer & Systems Administrator",
+    "lede": "Contributed to backend features and server administration for a restaurant SaaS product.",
+    "context": "The product combined AR menus, ordering, delivery and accounting workflows.",
+    "contribution": [
+      "Contributed backend development with Django REST Framework.",
+      "Supported PostgreSQL, Redis and Celery within the backend stack.",
+      "Shared server administration and deployment/maintenance responsibilities."
+    ],
+    "stack": "Python, Django, Django REST Framework, PostgreSQL, Redis, Celery",
+    "evidence": [],
+    "limits": ""
+  },
+  "clinic": {
+    "kind": "Freelance experience",
+    "dates": "2026 · active commercial system",
+    "title": "Psychological Clinic CRM",
+    "lede": "An independently built clinic-management system in active use by a real clinic customer.",
+    "context": "The system brings clinic administration into one operational workflow while protecting sensitive client records.",
+    "contribution": [
+      "Owned client meetings, requirements engineering, architecture, frontend and backend development.",
+      "Designed data models and workflows for appointments, therapist scheduling, individual and group sessions, attendance, finance and billing.",
+      "Owned deployment and ongoing maintenance."
+    ],
+    "stack": "Python, Django, PostgreSQL, Docker, Docker Compose, Nginx, uWSGI",
+    "evidence": [
+      [
+        "Product entry point",
+        "https://psy.arfadaei.ir"
+      ]
+    ],
+    "limits": "Closed-source client application. No clinical records, patient data or access credentials are published."
+  },
+  "cnc": {
+    "kind": "Freelance experience",
+    "dates": "2025 · active commercial system",
+    "title": "CNC Process Management System",
+    "lede": "An independently built production system actively used by a manufacturing customer.",
+    "context": "The system connects process tracking, material flow, inventory and workstation monitoring.",
+    "contribution": [
+      "Owned client meetings, requirements, architecture and data modelling.",
+      "Developed the frontend and backend independently.",
+      "Implemented process tracking, inventory and workstation monitoring.",
+      "Owned testing, deployment and maintenance."
+    ],
+    "stack": "Python, Django, PostgreSQL, Redis, HTMX, Docker, Docker Compose, Nginx, uWSGI",
+    "evidence": [
+      [
+        "Product entry point",
+        "https://erp.arfadaei.ir"
+      ]
+    ],
+    "limits": "Closed-source client application; operational records are not included in the portfolio."
+  },
+  "brassica": {
+    "kind": "Freelance experience",
+    "dates": "2022 · team research software project",
+    "title": "BrassicaLNC Scientific Research Database",
+    "lede": "Developed the backend and managed scientific data and server infrastructure for a biological research database at Isfahan University of Technology.",
+    "context": "The database provides 1,852 curated long noncoding RNAs from 2,361 RNA-Seq libraries across 110 BioProjects.",
+    "contribution": [
+      "Built Django/DRF backend services and scientific data models.",
+      "Managed research data and independently handled deployment, server administration and infrastructure maintenance.",
+      "Worked with a teammate who developed the frontend."
+    ],
+    "stack": "Python, Django, Django REST Framework, Docker, Nginx",
+    "evidence": [
+      [
+        "Public research database",
+        "https://brassica.arfadaei.ir"
+      ],
+      [
+        "Backend repository",
+        "https://github.com/Aliz-f/BrassicaLnc-Backend"
+      ]
+    ],
+    "limits": ""
+  },
+  "piranest": {
+    "kind": "Freelance experience",
+    "dates": "2021–2022 · startup MVP",
+    "title": "Piranest — Backend Developer",
+    "lede": "Team project for a travel marketplace MVP connecting travelers and local guides.",
+    "context": "The project did not progress beyond MVP to a customer launch.",
+    "contribution": [
+      "Co-designed and developed the Django/DRF backend with a teammate.",
+      "Shared server maintenance."
+    ],
+    "stack": "Python, Django, Django REST Framework",
+    "evidence": [],
+    "limits": ""
+  },
+  "fapsco": {
+    "kind": "Freelance experience",
+    "dates": "2020",
+    "title": "Fapsco — Python Web Developer",
+    "lede": "Developed the initial Flask website for an active beauty-products company.",
+    "context": "The client needed an initial public-facing website for the company.",
+    "contribution": [
+      "Developed the initial Flask-based website."
+    ],
+    "stack": "Python, Flask",
+    "evidence": [],
+    "limits": "My contribution covers the initial version, not later changes or the current website."
+  },
+  "event_ticketing": {
+    "kind": "Independent technical assessment",
+    "dates": "Technical hiring assessment",
+    "title": "FastAPI Event Ticketing",
+    "lede": "An independent backend implementation demonstrating safe event ticket reservations under concurrent requests.",
+    "context": "The challenge was to keep concurrent reservations consistent rather than allowing competing requests to oversell tickets.",
+    "contribution": [
+      "Built reservations with FastAPI, SQLAlchemy and PostgreSQL.",
+      "Used transactional row locking and background finalization.",
+      "Added concurrency tests with pytest and containerized the implementation."
+    ],
+    "stack": "Python, FastAPI, SQLAlchemy, PostgreSQL, Docker, pytest",
+    "evidence": [
+      [
+        "Public repository",
+        "https://github.com/Aliz-f/fastapi-event-ticketing"
+      ]
+    ],
+    "limits": "A technical hiring assessment for Aminyx, not production commercial work."
+  },
+  "roadsense": {
+    "kind": "University of Oulu · individual course project",
+    "dates": "Software Defined Systems",
+    "title": "RoadSense",
+    "lede": "Event-driven processing and analysis of recorded IMU sensor data using independently deployable services.",
+    "context": "The course project demonstrates a sensor-data pipeline from CSV replay and MQTT messaging through signal processing, storage and API/dashboard access.",
+    "contribution": [
+      "Designed and developed the project independently.",
+      "Implemented MQTT messaging and event-driven processing services with persistent data storage.",
+      "Built the FastAPI API and Streamlit dashboard.",
+      "Created local Docker Compose and Kubernetes/OpenShift deployment workflows with TLS-authenticated messaging."
+    ],
+    "stack": "Python, MQTT, Mosquitto, FastAPI, PostgreSQL, SQLite, Streamlit, Docker Compose, Kubernetes, OpenShift",
+    "evidence": [
+      [
+        "Public repository",
+        "https://github.com/Aliz-f/road-sense"
+      ]
+    ],
+    "limits": "Exploratory recorded-IMU vibration analysis, not a validated pothole detector or a production service."
+  },
+  "mlkem": {
+    "kind": "University of Oulu · team course project",
+    "dates": "Software Development, Maintenance and Operations",
+    "title": "ML-KEM Legacy Modernization",
+    "lede": "Led a team project modernizing a simulated legacy-device, edge-gateway and cloud architecture with ML-KEM.",
+    "context": "The course project compares approaches to securing simulated legacy-system communications.",
+    "contribution": [
+      "Led the team and owned system architecture and component integration.",
+      "Contributed to the containerized legacy/edge/cloud design and authenticated payload protection.",
+      "Contributed to comparative evaluation."
+    ],
+    "stack": "ML-KEM, authenticated payload protection, Docker, distributed architecture",
+    "evidence": [
+      [
+        "Public repository",
+        "https://github.com/Aliz-f/ml-kem-legacy-modernization"
+      ]
+    ],
+    "limits": "Simulated academic project, not enterprise production experience."
+  },
+  "open_code": {
+    "kind": "Independent open-source tooling",
+    "dates": "AI-assisted engineering",
+    "title": "OpenCode Workspace",
+    "lede": "Reusable specialized agent configurations and engineering workflow guidance.",
+    "context": "AI-assisted development benefits from explicit responsibilities, routing and quality checks for different development tasks.",
+    "contribution": [
+      "Created reusable specialized agent configurations and workflow guidance.",
+      "Defined model routing and quality-check workflows."
+    ],
+    "stack": "OpenCode, AI agents, model routing, workflow configuration",
+    "evidence": [
+      [
+        "Public repository",
+        "https://github.com/Aliz-f/opencode-workspace"
+      ]
+    ],
+    "limits": ""
+  },
+  "literature": {
+    "kind": "University of Oulu · individual AI Engineering course project",
+    "dates": "AI Engineering",
+    "title": "LiteratureExplorer — RAG Evaluation",
+    "lede": "A reproducible black-box evaluation of an external retrieval-augmented generation API.",
+    "context": "The focus was evaluation of retrieval and answer quality, rather than implementation of the underlying RAG service.",
+    "contribution": [
+      "Built a reproducible 100-question benchmark.",
+      "Evaluated results using Ragas and two LLM judges.",
+      "Included statistical analysis and offline verification."
+    ],
+    "stack": "Python, RAG evaluation, Ragas, LLM judges, statistical analysis",
+    "evidence": [
+      [
+        "Public repository",
+        "https://github.com/Aliz-f/literature-explorer-evaluation"
+      ]
+    ],
+    "limits": "Evaluated an external RAG API; this is a course project, not a peer-reviewed publication."
+  },
+  "planforge": {
+    "kind": "University of Oulu · individual AI Engineering course project",
+    "dates": "AI Engineering",
+    "title": "PlanForge",
+    "lede": "A multi-agent workflow for requirements, architecture and planning.",
+    "context": "The project explores how specialized AI agents can help organize software engineering planning with validation and inspectable execution.",
+    "contribution": [
+      "Designed and developed the multi-agent workflow independently.",
+      "Implemented requirements, architecture and planning steps.",
+      "Included validation, execution inspection and project memory."
+    ],
+    "stack": "Multi-agent systems, AI agents, requirements engineering, software architecture",
+    "evidence": [
+      [
+        "Public repository",
+        "https://github.com/Aliz-f/planforge"
+      ]
+    ],
+    "limits": ""
+  },
+  "agentic_painter": {
+    "kind": "University of Oulu · individual AI Engineering course project",
+    "dates": "AI Engineering",
+    "title": "Agentic Painter",
+    "lede": "A painter–critic multi-agent system with tool calls, iterative evaluation and observable execution.",
+    "context": "The project explores agent collaboration through generation and critique cycles, rather than a single isolated model call.",
+    "contribution": [
+      "Designed and developed the project independently.",
+      "Built painter and critic agent collaboration with Google ADK and LiteLLM.",
+      "Implemented tool calls, iterative evaluation and observable execution within a FastAPI application."
+    ],
+    "stack": "Python, Google ADK, LiteLLM, FastAPI, SQLite, React, Docker Compose",
+    "evidence": [
+      [
+        "Public repository",
+        "https://github.com/Aliz-f/agentic-painter"
+      ]
+    ],
+    "limits": ""
+  },
+  "federated": {
+    "kind": "Research & M.Sc. thesis",
+    "dates": "M.Sc. thesis · publication 2026",
+    "title": "Federated Intrusion Detection",
+    "lede": "Peer-reviewed federated intrusion-detection research implementing a lightweight 1D-CNN for dew/IIoT environments.",
+    "context": "The study evaluated a server-coordinated federated training approach and compared it with centralized baselines.",
+    "contribution": [
+      "Implemented TensorFlow 1D-CNN and Flower-based federated learning with server aggregation.",
+      "Evaluated IID and non-IID distributions for binary, six-class and fifteen-class classification using Edge-IIoTset.",
+      "Published fifteen-class accuracy: 97.01% centralized and 96.67% federated."
+    ],
+    "stack": "Python, TensorFlow, Flower, Edge-IIoTset, federated learning",
+    "evidence": [
+      [
+        "Federated implementation",
+        "https://github.com/Aliz-f/edge-web-attack-detection-federated"
+      ],
+      [
+        "Centralized baselines",
+        "./#centralized"
+      ],
+      [
+        "Published article",
+        "https://doi.org/10.1007/s11227-026-08314-x"
+      ]
+    ],
+    "limits": "These are experimental results under the paper’s evaluation conditions, not deployed detection accuracy."
+  },
+  "centralized": {
+    "kind": "Research & M.Sc. thesis",
+    "dates": "Comparative baselines",
+    "title": "Centralized Intrusion Detection",
+    "lede": "Comparative machine-learning baselines for the federated intrusion-detection study.",
+    "context": "The centralized experiments provided comparison for the federated approach.",
+    "contribution": [
+      "Implemented and compared 1D-CNN and LightGBM baselines.",
+      "Evaluated binary, six-class and fifteen-class classification on Edge-IIoTset."
+    ],
+    "stack": "Python, TensorFlow, LightGBM, scikit-learn, Edge-IIoTset",
+    "evidence": [
+      [
+        "Centralized repository",
+        "https://github.com/Aliz-f/edge-web-attack-detection-centralized"
+      ],
+      [
+        "Federated study",
+        "./#federated"
+      ],
+      [
+        "Published article",
+        "https://doi.org/10.1007/s11227-026-08314-x"
+      ]
+    ],
+    "limits": "Comparative experiments supporting the same peer-reviewed study, not a separate publication."
+  },
+  "tv": {
+    "kind": "Academic research implementation",
+    "dates": "2024",
+    "title": "TV Advertisement Scheduling Optimization",
+    "lede": "Independently developed three implementation components supporting another person’s master’s-thesis research project at Sharif University of Technology.",
+    "context": "The scheduling task combines synthetic scenarios, exact mathematical optimization and metaheuristic search.",
+    "contribution": [
+      "Built the synthetic scheduling data generator.",
+      "Developed the mixed-integer linear programming model using CPLEX/DOcplex.",
+      "Implemented NSGA-II, genetic algorithms, simulated annealing and tabu search."
+    ],
+    "stack": "Python, MILP, CPLEX, DOcplex, NSGA-II, genetic algorithms, simulated annealing, tabu search",
+    "evidence": [
+      [
+        "Data generator",
+        "https://github.com/Aliz-f/tv-ad-scheduling-data-generator"
+      ],
+      [
+        "MILP model",
+        "https://github.com/Aliz-f/tv-ad-scheduling-milp-model"
+      ],
+      [
+        "Metaheuristics",
+        "https://github.com/Aliz-f/tv-ad-scheduling-metaheuristics"
+      ]
+    ],
+    "limits": "Independent implementation supporting thesis research; not my own Sharif degree or thesis.",
+    "image": {
+      "src": "tv-ad-scheduling-optimisation.png",
+      "alt": "Television advertisement scheduling optimization illustration"
+    }
+  },
+  "adsb": {
+    "kind": "Academic research project",
+    "dates": "B.Sc. thesis",
+    "title": "ADS-B Aircraft Observation Station",
+    "lede": "An undergraduate thesis project capturing and presenting real-time aircraft ADS-B observations.",
+    "context": "The project connected live aircraft observation reception, processing and visualization.",
+    "contribution": [
+      "Designed and implemented the observation system.",
+      "Completed the project as my B.Sc. thesis, recognized with the Best B.Sc. Thesis Award."
+    ],
+    "stack": "ADS-B, networking, real-time data, visualization",
+    "evidence": [],
+    "limits": ""
+  }
 };
-// Keep audit-only source notes out of visitor-facing case studies.
-cases.aminyx.contribution[1]='Integrated agentic sourcing and trust-scoring workflows with LLM-supported steps as part of the product flow.';
-cases.enrichment.lede='A public example related to the Aminyx work, showing a bounded, resumable approach to company and contact enrichment. It does not disclose confidential employer code.';
-cases.teaching.limits='';
-cases.piranest.limits='';
-// Add role- and project-specific implementation detail to the reader-facing contribution lists.
-cases.aminyx.contribution.push('Connected structured enrichment results back into product-facing workflows through defined REST contracts.');
-cases.enrichment.contribution.push('Kept ambiguous-record resolution optional so validated source data remains the normal processing path.');
-cases.teaching.contribution.push('Used guided implementation work to connect programming concepts with practical software-development choices.');
-cases.fardaad.contribution.push('Worked across application, server and endpoint layers so security findings, assignments and deployment results could move through the managed hierarchy.');
-cases.metamenu.contribution.push('Supported the operational hand-off between restaurant content, ordering and delivery features while maintaining hosted application services.');
-cases.brassica.contribution.push('Made curated records accessible through search, exploration and download paths for research users.');
-cases.piranest.contribution.push('Contributed the backend layer that supported the journey from traveller-guide matching to a reservation request.');
-cases.fapsco.contribution.push('Supported both public website behaviour and internal operational workflows within the Flask-based work.');
-cases.cnc.contribution.push('Delivered one connected operational system rather than separate views for process, material and workstation work.');
-cases.clinic.contribution.push('Connected the operational parts of the CRM so scheduling, records, sessions and billing could support day-to-day clinic work.');
-cases.federated.contribution.push('Kept training local to participating clients and used server aggregation for the federated model update cycle.');
-cases.centralized.contribution.push('Used the centralised experiments as comparative baselines alongside the federated thesis-linked study.');
-cases.tv.contribution.push('Connected generated scenarios to both exact-model and metaheuristic experiments as one scheduling-research workflow.');
-cases.adsb.contribution.push('Built the observation path from live transmission reception through processing to visual presentation.');
-cases.tv.image='tv-ad-scheduling-optimisation.png';
-const techNotes={
-  aminyx:'React supported product workflows, while FastAPI REST services handled validated inputs and business rules. Docker, Pydantic and crawling supported the enrichment component.',
-  enrichment:'Python implements the processing stages; Pydantic validates structured records; Docker packages repeatable execution; optional LLM resolution is reserved for ambiguous source records.',
-  teaching:'The contribution is teaching and mentoring rather than a software stack: guided projects, workshops, programming instruction and teaching-assistant work.',
-  fardaad:'Java was used for Windows/Linux endpoint agents; Python for server services and orchestration; JavaScript/HTML/CSS for dashboards; queues, encrypted communication and GitLab CI/CD supported the distributed platform.',
-  metamenu:'The documented scope covers backend services, hosted application operations, server administration and deployment support; no specific backend framework is claimed.',
-  brassica:'React provides search and exploration views; Django REST exposes research data; the data model, retrieval/download paths and server operation support the published database.',
-  piranest:'The documented technical scope is backend APIs, reservation flows and marketplace business logic; no framework or payment integration is claimed.',
-  fapsco:'Python and Flask supported website features and internal tools for client-facing and operational workflows.',
-  cnc:'The implementation covers the full stack: interfaces, backend business rules, a data model, operational workflows and deployment.',
-  clinic:'The implementation covers full-stack interfaces, backend business rules, data modelling and deployment for connected clinic workflows.',
-  federated:'Python, TensorFlow and Flower support local 1D-CNN training and server-coordinated aggregation; Edge-IIoTset and feature selection underpin the experiments.',
-  centralized:'Python, TensorFlow, LightGBM and scikit-learn support comparative binary, 6-class and 15-class Edge-IIoTset experiments.',
-  tv:'Python supports the shared workflow; CPLEX/DOcplex models the constrained MILP formulation; NSGA-II, genetic algorithms, simulated annealing and tabu search provide alternative search strategies.',
-  adsb:'The documented work covers live ADS-B reception, processing and visualisation; no public implementation repository is listed.'
-};
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function render(){const key=location.hash.slice(1)||'fardaad',c=cases[key]||cases.fardaad;document.title=`${c.title} | Alireza Fadaei`;const links=(c.evidence||[]).map(([n,u])=>`<a class="button" target="_blank" rel="noopener noreferrer" href="${esc(u)}">${esc(n)} ↗</a>`).join('');const showBoundary=['Commercial product','ML & cybersecurity research','Optimisation research collaboration'].includes(c.kind)||c.title.startsWith('Fardaad')||c.title.startsWith('Aminyx');const boundary=showBoundary?`<section class="panel"><h3>Important scope</h3><p>${esc(c.limits)}</p></section>`:'';document.querySelector('main').innerHTML=`<a class="back" href="../#${c.kind.includes('Professional')?'resume-section':'projects-section'}">← Back to portfolio</a><p class="eyebrow">${esc(c.kind)}</p><h1>${esc(c.title)}</h1><div class="meta"><span class="tag">${esc(c.dates)}</span>${c.stack.split(',').slice(0,3).map(x=>`<span class="tag">${esc(x.trim())}</span>`).join('')}</div><p class="lede">${esc(c.lede)}</p><h2>Problem and context</h2><p>${esc(c.context)}</p>${c.architecture?`<h2>System and data flow</h2><pre class="architecture" aria-label="High-level architecture">${esc(c.architecture)}</pre>`:''}<h2>My contribution</h2><ul>${c.contribution.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="grid"><section class="panel"><h3>Grounded technical scope</h3><p>${esc(c.stack)}</p></section>${boundary}</div><h2>Evidence and links</h2><div class="links">${links||'<p>No public link is available for this work.</p>'}</div>`;}
+
+function esc(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderReadable(){
   const key=location.hash.slice(1)||'fardaad';
-  const c=cases[key]||cases.fardaad;
-  const flow=c.architecture?c.architecture.split('\n').filter(Boolean).map(step=>`<div class="flow-step">${esc(step.trim())}</div>`).join(''):'';
-  const skills=c.stack.split(',').map(skill=>`<span class="skill">${esc(skill.trim())}</span>`).join('');
-  const links=(c.evidence||[]).map(([name,url])=>`<a class="button" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(name)} ↗</a>`).join('');
-  const isProject=!['Professional experience','Teaching & mentoring'].includes(c.kind);
-  const showBoundary=['Commercial product','ML & cybersecurity research','Optimisation research collaboration'].includes(c.kind)||c.title.startsWith('Fardaad')||c.title.startsWith('Aminyx');
-  const boundary=showBoundary?`<section class="scope-card"><h3>Important scope</h3><p>${esc(c.limits)}</p></section>`:'';
-  document.title=`${c.title} | Alireza Fadaei`;
-  document.querySelector('main').innerHTML=`<article class="case"><header class="case-header"><a class="back" href="../#${c.kind.includes('Professional')?'resume-section':'projects-section'}">← Back to portfolio</a><p class="eyebrow">${esc(c.kind)}</p><h1>${esc(c.title)}</h1><div class="meta"><span class="tag">${esc(c.dates)}</span>${c.stack.split(',').slice(0,3).map(skill=>`<span class="tag">${esc(skill.trim())}</span>`).join('')}</div><p class="lede">${esc(c.lede)}</p></header><div class="case-body"><section class="case-section"><h2>Context</h2><p>${esc(c.context)}</p></section>${flow?`<section class="case-section"><h2>How the system fits together</h2><div class="flow" aria-label="High-level system flow">${flow}</div></section>`:''}<section class="case-section"><h2>My contribution</h2><ol class="contributions">${c.contribution.map(item=>`<li>${esc(item)}</li>`).join('')}</ol></section><section class="case-section"><h2>Technology and scope</h2><div class="scope-grid"><section class="scope-card"><h3>Tools and methods</h3><div class="skill-list">${skills}</div></section>${boundary}</div></section><section class="case-section"><h2>Evidence and links</h2><div class="links">${links||'<p>No public link is available for this work.</p>'}</div></section></div></article>`;
-  const header=document.querySelector('.case-header');
-  const evidence=[...document.querySelectorAll('.case-section')].find(section=>section.querySelector('h2')?.textContent==='Evidence and links');
-  if (isProject && links) { header.insertAdjacentHTML('beforeend',`<div class="links intro-links">${links}</div>`); evidence?.remove(); }
-  if (c.image) header.insertAdjacentHTML('beforeend',`<img class="project-image" src="../assets/images/${esc(c.image)}" alt="Abstract illustration of television advertisement scheduling optimisation">`);
-  const toolsCard=document.querySelector('.scope-card');
-  if (toolsCard && techNotes[key]) toolsCard.insertAdjacentHTML('afterbegin',`<p class="tech-note">${esc(techNotes[key])}</p>`);
-  for (const section of document.querySelectorAll('.case-section')) {
-    const heading=section.querySelector('h2');
-    if (heading?.textContent==='How the system fits together') section.remove();
-    if (heading?.textContent==='Technology and scope') {
-      heading.textContent='Technology';
-      section.querySelector('.scope-card + .scope-card')?.remove();
-    }
+  const main=document.querySelector('main');
+  if(!Object.prototype.hasOwnProperty.call(cases,key)){
+    document.title='Work & Project Details | Alireza Fadaei';
+    main.innerHTML='<a class="back" href="../#projects-section">← Back to portfolio</a><h1>Project not found</h1><p>Choose an experience or project from the portfolio.</p>';return;
   }
+  const c=cases[key];
+  const skills=c.stack.split(',').map(skill=>`<span class="skill">${esc(skill.trim())}</span>`).join('');
+  const links=c.evidence.map(([name,url])=>`<a class="button" ${url.startsWith('http')?'target="_blank" rel="noopener noreferrer"':''} href="${esc(url)}">${esc(name)} ↗</a>`).join('');
+  const back=c.kind==='Professional experience'?'page-2':c.kind==='Freelance experience'?'page-6':'projects-section';
+  document.title=`${c.title} | Alireza Fadaei`;
+  main.innerHTML=`<article class="case"><header class="case-header"><a class="back" href="../#${back}">← Back to portfolio</a><p class="eyebrow">${esc(c.kind)}</p><h1>${esc(c.title)}</h1><div class="meta"><span class="tag">${esc(c.dates)}</span></div><p class="lede">${esc(c.lede)}</p>${links?`<div class="links intro-links">${links}</div>`:''}${c.image?`<img class="project-image" src="../assets/images/${esc(c.image.src)}" alt="${esc(c.image.alt)}" loading="lazy">`:''}</header><div class="case-body"><section class="case-section"><h2>Context</h2><p>${esc(c.context)}</p></section><section class="case-section"><h2>My contribution</h2><ol class="contributions">${c.contribution.map(item=>`<li>${esc(item)}</li>`).join('')}</ol></section><section class="case-section"><h2>Technology</h2><div class="skill-list">${skills}</div></section>${c.limits?`<section class="case-section"><h2>Project scope</h2><p>${esc(c.limits)}</p></section>`:''}</div></article>`;
 }
-addEventListener('hashchange',renderReadable);renderReadable();
+addEventListener('hashchange',()=>{renderReadable();window.scrollTo(0,0);});renderReadable();
