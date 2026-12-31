@@ -227,10 +227,6 @@ const cases = {
       [
         "Public repository",
         "https://github.com/Aliz-f/road-sense"
-      ],
-      [
-        "Final course submission",
-        "https://github.com/Aliz-f/roadsense-final"
       ]
     ],
     "limits": "This is an exploratory course project using recorded IMU data, not a validated pothole detector or a production service."
